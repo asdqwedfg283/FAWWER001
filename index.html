@@ -3,61 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shop Demo</title>
+<title>Space Shop</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<!-- Header -->
 <header>
-  <h1 onclick="showPage('home')">Shop Demo</h1>
+  <div class="logo">🌌 Space Shop</div>
   <nav>
     <a href="#" onclick="showPage('home')">Home</a>
     <a href="#" onclick="showPage('products')">สินค้า</a>
     <a href="#" onclick="showPage('cart')">ตะกร้า</a>
-    <a href="#" onclick="showPage('wallet')">เติมเงิน</a>
+    <a href="#" onclick="showPage('wallet')">Wallet</a>
     <a href="#" onclick="showLogin()">Login</a>
   </nav>
 </header>
 
-<main>
-  <section id="home" class="page active">
-    <h2>ยินดีต้อนรับ</h2>
-    <p>เว็บขายของตัวอย่าง พร้อมตะกร้า, Wallet และ Login/Signup</p>
-  </section>
+<!-- Hero -->
+<section class="hero page active" id="home">
+  <h1>ยินดีต้อนรับสู่ Space Shop</h1>
+  <p>เว็บธีมอวกาศ พร้อมระบบเติมเงิน, Login/Signup, Cart</p>
+  <button onclick="showPage('products')">ดูสินค้า</button>
+</section>
 
-  <section id="products" class="page">
-    <h2>สินค้า</h2>
-    <div class="products" id="product-grid"></div>
-  </section>
+<!-- Products -->
+<section class="page" id="products">
+  <h2>สินค้า</h2>
+  <div class="products" id="product-grid"></div>
+</section>
 
-  <section id="cart" class="page">
-    <h2>ตะกร้า</h2>
-    <ul id="cart-list"></ul>
-    <p>ยอดรวม: <span id="cart-total">0</span> บาท</p>
-    <button onclick="checkout()" class="submit-btn">ชำระเงิน</button>
-  </section>
+<!-- Cart -->
+<section class="page" id="cart">
+  <h2>ตะกร้า</h2>
+  <ul id="cart-list"></ul>
+  <p>ยอดรวม: <span id="cart-total">0</span> บาท</p>
+  <button class="submit-btn" onclick="checkout()">ชำระเงิน</button>
+</section>
 
-  <section id="wallet" class="page">
-    <h2>เติมเงิน</h2>
-    <p>ยอดเงินคงเหลือ: <span id="wallet-balance">0</span> บาท</p>
-    <label>จำนวนเงิน:</label>
-    <input type="number" id="topup-amount" placeholder="จำนวนเงิน">
-    <label>ช่องทาง:</label>
-    <select id="topup-method">
-      <option value="truemoney">TrueMoney</option>
-      <option value="krungthai">ธนาคารกรุงไทย</option>
-    </select>
-    <button class="submit-btn" onclick="topUp()">เติมเงิน</button>
-  </section>
-</main>
+<!-- Wallet -->
+<section class="page" id="wallet">
+  <h2>Wallet / เติมเงิน</h2>
+  <p>ยอดเงินคงเหลือ: <span id="wallet-balance">0</span> บาท</p>
+  <input type="number" id="topup-amount" placeholder="จำนวนเงิน">
+  <select id="topup-method">
+    <option value="truemoney">ซองอั่งเปา / TrueMoney</option>
+    <option value="krungthai">โอนธนาคาร (จำลองสลิป)</option>
+  </select>
+  <input type="file" id="slip-file" style="display:none">
+  <button class="submit-btn" onclick="prepareTopUp()">เติมเงิน</button>
+</section>
 
-<!-- Login/Signup Modal -->
+<!-- Login Modal -->
 <div class="modal" id="login-modal">
   <div class="modal-content">
     <h2>เข้าสู่ระบบ</h2>
     <form id="login-form">
-      <input type="text" placeholder="Username/Email" id="login-username" required>
-      <input type="password" placeholder="Password" id="login-password" required>
+      <input type="text" id="login-username" placeholder="Username/Email" required>
+      <input type="password" id="login-password" placeholder="Password" required>
       <button type="submit">Login</button>
     </form>
     <p>ยังไม่มีบัญชี? <a onclick="showSignup()">สมัครสมาชิก</a></p>
@@ -65,19 +68,25 @@
   </div>
 </div>
 
+<!-- Signup Modal -->
 <div class="modal" id="signup-modal">
   <div class="modal-content">
     <h2>สมัครสมาชิก</h2>
     <form id="signup-form">
-      <input type="text" placeholder="Username" id="signup-username" required>
-      <input type="email" placeholder="Email" id="signup-email" required>
-      <input type="password" placeholder="Password" id="signup-password" required>
+      <input type="text" id="signup-username" placeholder="Username" required>
+      <input type="email" id="signup-email" placeholder="Email" required>
+      <input type="password" id="signup-password" placeholder="Password" required>
       <button type="submit">Signup</button>
     </form>
     <p>มีบัญชีแล้ว? <a onclick="showLogin()">เข้าสู่ระบบ</a></p>
     <button onclick="closeSignup()">Close</button>
   </div>
 </div>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 Space Shop | Contact: support@spaceshop.com</p>
+</footer>
 
 <script src="script.js"></script>
 </body>
